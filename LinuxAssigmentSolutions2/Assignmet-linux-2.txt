@@ -1,0 +1,193 @@
+
+Task-1:
+-------
+Create the following directory structure:
+linux-practice/
+├── files/
+├── backup/
+└── reports/
+
+Create these files inside files:
+
+file1.txt
+file2.txt
+file3.txt
+file4.txt
+file5.txt
+
+
+Copy file1.txt to the backup directory
+Copy file2.txt, file3.txt, and file4.txt to the backup directory using one command
+Rename file5.txt to important.txt
+Move important.txt from files to reports
+Copy the entire files directory into backup
+Create a file called combined.txt by combining the contents of file1.txt and file2.txt
+
+Solution to Task 1:
+mkdir -p linux-practice/files
+mkdir -p linux-practice/backup
+mkdir -p linux-practice/reports
+
+cd files
+touch file1.txt file2.txt file3.txt file4.txt file5.txt
+
+cp file1.txt ../backup
+
+cp file2.txt file3.txt file4.txt ../backup/
+mv file5.txt important.txt
+
+
+
+
+
+Task-2:
+--------
+Create a file called server.log containing below.
+
+
+2026-08-25 09:00:01 INFO   Application started successfully
+2026-08-25 09:00:05 DEBUG  Loading configuration file config.yaml
+2026-08-25 09:00:08 INFO   Database connection established
+2026-08-25 09:01:12 INFO   User login successful user=admin
+2026-08-25 09:01:15 INFO   GET /api/v1/courses status=200 user=admin
+2026-08-25 09:01:20 INFO   GET /api/v1/profile status=200 user=admin
+2026-08-25 09:02:10 WARN   High memory usage memory=78%
+2026-08-25 09:02:20 DEBUG  Cache refresh initiated
+2026-08-25 09:03:01 ERROR  Database connection timeout
+2026-08-25 09:03:15 INFO   User login successful user=chenna
+2026-08-25 09:03:20 INFO   POST /api/v1/auth/register status=201 user=rajesh
+2026-08-25 09:04:10 WARN   API response slow duration=2.5s endpoint=/api/v1/courses
+2026-08-25 09:05:01 INFO   GET /api/v1/courses status=200 user=chenna
+2026-08-25 09:06:01 ERROR  Failed to execute SQL query
+2026-08-25 09:06:15 DEBUG  Retrying database connection
+2026-08-25 09:07:01 INFO   Database connection restored
+2026-08-26 10:00:01 INFO   User login successful user=suresh
+2026-08-26 10:00:20 INFO   GET /api/v1/students status=200 user=suresh
+2026-08-26 10:00:35 DEBUG  JWT token validation started
+2026-08-26 10:01:01 ERROR  Invalid JWT token
+2026-08-26 10:01:15 WARN   Multiple failed login attempts user=test
+2026-08-26 10:02:01 INFO   User login successful user=priya
+2026-08-26 10:02:15 INFO   GET /api/v1/courses status=200 user=priya
+2026-08-26 10:03:01 DEBUG  Reading cache entry id=123
+2026-08-26 10:03:15 INFO   POST /api/v1/enroll status=201 user=priya
+2026-08-26 10:04:01 ERROR  Connection refused to backend service
+2026-08-26 10:05:01 WARN   CPU usage high cpu=85%
+2026-08-26 10:06:01 INFO   User logout successful user=priya
+2026-08-27 08:00:01 INFO   Application restarted
+2026-08-27 08:00:20 DEBUG  Initializing scheduler
+2026-08-27 08:01:01 INFO   User login successful user=devops
+2026-08-27 08:01:15 INFO   GET /api/v1/dashboard status=200 user=devops
+2026-08-27 08:02:01 WARN   Disk usage high disk=82%
+2026-08-27 08:03:01 ERROR  PostgreSQL connection failed
+2026-08-27 08:03:15 DEBUG  Reconnecting to PostgreSQL
+2026-08-27 08:04:01 INFO   Database connection established
+2026-08-27 08:04:15 INFO   GET /api/v1/users status=200 user=devops
+2026-08-27 08:05:01 ERROR  Authentication service unavailable
+2026-08-27 08:06:01 INFO   User login successful user=arun
+2026-08-27 08:06:20 INFO   POST /api/v1/auth/login status=200 user=arun
+2026-08-27 08:07:01 DEBUG  Session created session_id=abc123
+2026-08-28 11:00:01 INFO   User login successful user=kumar
+2026-08-28 11:00:20 INFO   GET /api/v1/courses status=200 user=kumar
+2026-08-28 11:01:01 WARN   Response time high endpoint=/api/v1/courses duration=4s
+2026-08-28 11:01:20 ERROR  Payment service timeout
+2026-08-28 11:02:01 INFO   User login successful user=lakshmi
+2026-08-28 11:02:20 INFO   GET /api/v1/profile status=200 user=lakshmi
+2026-08-28 11:03:01 DEBUG  Sending email notification
+2026-08-28 11:03:20 ERROR  SMTP server not reachable
+2026-08-28 11:04:01 INFO   Application health check successful
+
+
+Display the first 10 lines of the log.
+Display the first 20 lines.
+Display the last 10 lines.
+Display the last 5 lines.
+Display lines 35 to 50.
+Display only lines 41 to 45.
+Open the log using tail -f and add some new log entries from another terminal. Observe what happens.
+solution2:
+ 
+--------------
+touch server.log
+vim server.log
+head server.log
+head -20 server.log
+tail server.log
+tail -5 server.log
+head -50 server.log | tail -16
+head -45 server.log | tail -5
+tail -f server.log
+
+
+In anothe termainal ;
+cd ~
+cd linux-practice/files
+ls -ltr
+cat >> server.log
+
+--------------------------------------------------------------------
+
+
+Task-3:
+------
+use the same server.log
+
+
+Find all lines containing ERROR.
+Search for error without worrying about uppercase/lowercase.
+Find the number of lines containing ERROR.
+Display the line numbers where ERROR appears.
+Display all lines that do not contain ERROR.
+Display 5 lines before every ERROR.
+Display 5 lines after every ERROR.
+Display 5 lines before and after every ERROR.
+Search for the word database in the log without worrying about case.
+
+Solution:
+-------------------------------
+
+grep ERROR server.log
+grep -i ERROR server.log
+grep -i -c ERROR server.log
+grep -i -n ERROR server.log
+grep -vi ERROR server.log
+grep -B5 -i ERROR server.log
+grep -A5 -i ERROR server.log
+grep -C5 -i ERROR server.log
+grep -i database server.log
+
+-------------------------------
+Task-4:
+-------
+scenario: Production Issue
+--------------------------
+
+The application team reports that users are unable to log in. They have provided you with a production.log file containing 100+ lines. (pls find production.log file which is shared with you)
+
+Your job is to investigate the log and answer:
+
+How many ERROR messages are present?
+Which lines contain login failures?
+Which lines contain database-related errors?
+What are the line numbers of the errors?
+Show 3 lines before and after each important error.
+Show the last 15 lines of the log.
+Show lines 50–70.
+Are there any duplicate error messages?
+Create a separate file containing the relevant error information.
+Rename the original log file as a backup and create a copy of it in the backup directory.
+
+
+Solution:
+grep -i -c ERROR production.log
+grep -i -n "Login failed" production.log
+grep -i -n "ERROR database" production.log
+grep -i -n ERROR production.log
+grep -C3 -i ERROR production.log
+tail -15 production.log
+head -70 production.log | tail -21
+grep -i ERROR production.log | sort -k 4
+grep -i ERROR production.log | sort -k 4 > newfile.log
+mv production.log backup.log
+cp backup.log ../backup
+
+
